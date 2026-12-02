@@ -76,7 +76,7 @@ footer {
 }
 
 .header > .warp {
-    padding-top: 148px;
+    padding-top: 112px;
 }
 
 .header::before,
@@ -105,16 +105,19 @@ footer {
 /* -------------------------- */
 .topbar {
     position: fixed;
-    inset: 0 0 auto;
+    top: 12px;
+    left: 50%;
     z-index: 100;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    width: 100%;
-    padding: 16px max(16px, calc((100% - 1180px) / 2));
+    width: min(1180px, calc(100% - 32px));
+    padding: 8px 18px;
     background: linear-gradient(120deg, #14381f 0%, #2d5f3d 38%, #7fa961 100%);
+    border-radius: 999px;
     box-shadow: 0 8px 20px rgba(16, 35, 19, 0.18);
+    transform: translateX(-50%);
 }
 
 .brand {
@@ -130,8 +133,8 @@ footer {
 }
 
 .brand img {
-    width: 100px;
-    height: 100px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
 }
 
@@ -165,6 +168,10 @@ nav a.order-nav {
     background: var(--farm-gold-soft);
     border-color: var(--farm-gold-soft);
     font-weight: 800;
+}
+
+.nav-toggle {
+    display: none;
 }
 
 /* -------------------------- */
@@ -1113,6 +1120,11 @@ h3 {
     nav {
         justify-content: flex-start;
     }
+
+    nav a {
+        padding: 8px 10px;
+        font-size: 0.84rem;
+    }
 }
 
 @media (max-width: 560px) {
@@ -1129,10 +1141,11 @@ h3 {
     }
 
     .header > .warp {
-        padding-top: 136px;
+        padding-top: 112px;
     }
 
     .topbar {
+        top: 8px;
         gap: 8px;
         padding: 8px 12px;
     }
@@ -1142,17 +1155,48 @@ h3 {
         height: 52px;
     }
 
-    nav {
-        width: auto;
-        flex: 1;
-        gap: 4px;
+    .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        color: var(--white);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
     }
 
-    nav a {
-        flex: 1 1 auto;
+    .menu-icon {
+        font-size: 1.2rem;
+        line-height: 1;
+    }
+
+    .topbar nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 12px;
+        background: #245235;
+        border-radius: 16px;
+        box-shadow: 0 8px 16px rgba(16, 35, 19, 0.2);
+    }
+
+    .topbar.menu-open nav {
+        display: flex;
+    }
+
+    .topbar nav a {
         text-align: center;
-        padding: 6px 8px;
-        font-size: 0.78rem;
+        padding: 10px 12px;
+        font-size: 0.9rem;
     }
 
     .hero h1 {
