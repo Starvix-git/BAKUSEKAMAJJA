@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Upload Dashboard | Bakusekamajja M&amp;M Mixed Farm</title>
+    <link rel="stylesheet" href="BF.css">
+</head>
+<body>
+    <header class="header gallery-header">
+        <div class="warp">
+            <div class="topbar">
+                <a class="brand" href="index.html">
+                    <img src="images/LOG2.jpg" alt="Bakusekamajja M&amp;M Mixed Farm">
+                </a>
+                <nav aria-label="Admin navigation">
+                    <a href="index.html">View website</a>
+                    <a href="gallery.html">Gallery</a>
+                </nav>
+            </div>
+            <div class="gallery-hero">
+                <p class="eye">Private farm tools</p>
+                <h1>Farm upload dashboard</h1>
+                <p class="led">Sign in to add fryer-chicken listings, photos, and YouTube videos.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="warp">
+            <p class="admin-status" id="admin-status" role="status" aria-live="polite">
+                Connect your Supabase project to enable uploads. Follow the setup guide below.
+            </p>
+
+            <section class="admin-panel" id="admin-login-panel">
+                <h2>Sign in</h2>
+                <p>Use the admin email and password you created in Supabase.</p>
+                <form class="admin-form" id="admin-login-form">
+                    <div class="field">
+                        <label for="admin-email">Email</label>
+                        <input id="admin-email" name="email" type="email" autocomplete="username" required>
+                    </div>
+                    <div class="field">
+                        <label for="admin-password">Password</label>
+                        <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+                    </div>
+                    <button class="btn" type="submit">Sign in</button>
+                </form>
+                <p class="admin-guide-link"><a href="UPLOAD_SETUP.md">Open the setup guide</a></p>
+            </section>
+
+            <section class="admin-dashboard" id="admin-dashboard" hidden>
+                <div class="admin-dashboard-heading">
+                    <div>
+                        <p class="eye">Signed in as <span id="admin-account-email"></span></p>
+                        <h2>Manage farm content</h2>
+                    </div>
+                    <button class="mini admin-signout" id="admin-signout" type="button">Sign out</button>
+                </div>
+
+                <section class="admin-panel">
+                    <h3>Add fryer chickens</h3>
+                    <p>Add grown meat birds to the homepage. The photo is required; price is optional.</p>
+                    <form class="admin-form" id="fryer-form">
+                        <div class="field">
+                            <label for="fryer-name">Listing name</label>
+                            <input id="fryer-name" name="name" type="text" maxlength="100" placeholder="e.g. Mature broiler chickens" required>
+                        </div>
+                        <div class="field">
+                            <label for="fryer-price">Price in UGX (optional)</label>
+                            <input id="fryer-price" name="price" type="number" min="0" step="1" placeholder="Leave blank to say contact for price">
+                        </div>
+                        <div class="field full-width">
+                            <label for="fryer-description">Details</label>
+                            <textarea id="fryer-description" name="description" rows="3" maxlength="500" placeholder="Add size, availability, or delivery details"></textarea>
+                        </div>
+                        <div class="field full-width">
+                            <label for="fryer-photo">Photo (JPG, PNG, or WebP; up to 8 MB)</label>
+                            <input id="fryer-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+                        </div>
+                        <button class="btn submit-btn" type="submit">Publish fryer listing</button>
+                    </form>
+                    <p class="content-status" id="fryer-admin-status" aria-live="polite"></p>
+                    <div class="admin-list" id="fryer-admin-list"></div>
+                </section>
+
+                <section class="admin-panel">
+                    <h3>Upload a photo</h3>
+                    <p>Photos appear in the gallery. Select the box to include them in the homepage slideshow.</p>
+                    <form class="admin-form" id="photo-form">
+                        <div class="field">
+                            <label for="photo-title">Photo caption</label>
+                            <input id="photo-title" name="title" type="text" maxlength="120" required>
+                        </div>
+                        <div class="field">
+                            <label for="photo-file">Photo (JPG, PNG, or WebP; up to 8 MB)</label>
+                            <input id="photo-file" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+                        </div>
+                        <label class="checkbox-field">
+                            <input id="photo-show-home" name="show_on_home" type="checkbox">
+                            <span>Show this photo in the homepage slideshow</span>
+                        </label>
+                        <button class="btn submit-btn" type="submit">Upload photo</button>
+                    </form>
+                    <p class="content-status" id="photo-admin-status" aria-live="polite"></p>
+                    <div class="admin-list" id="photo-admin-list"></div>
+                </section>
+
+                <section class="admin-panel">
+                    <h3>Add a YouTube video</h3>
+                    <p>Upload your video to YouTube first, then paste its share link here. This keeps the website quick to load.</p>
+                    <form class="admin-form" id="video-form">
+                        <div class="field">
+                            <label for="video-title">Video title</label>
+                            <input id="video-title" name="title" type="text" maxlength="120" required>
+                        </div>
+                        <div class="field">
+                            <label for="video-url">YouTube link</label>
+                            <input id="video-url" name="url" type="url" placeholder="https://youtu.be/..." required>
+                        </div>
+                        <button class="btn submit-btn" type="submit">Add video</button>
+                    </form>
+                    <p class="content-status" id="video-admin-status" aria-live="polite"></p>
+                    <div class="admin-list" id="video-admin-list"></div>
+                </section>
+            </section>
+        </div>
+    </main>
+
+    <footer class="foot">
+        <div class="Footer">
+            <div class="footer-marquee">
+                <div class="footer-marquee-track">
+                    <div class="footer-marquee-group">
+                        <p class="FT">Quality chicks today <span>&rarr;</span> Profitable farms tomorrow</p>
+                        <p class="SS">Bakusekamajja M&amp;M Mixed Farm, Kamuli District</p>
+                    </div>
+                    <div class="footer-marquee-group" aria-hidden="true">
+                        <p class="FT">Quality chicks today <span>&rarr;</span> Profitable farms tomorrow</p>
+                        <p class="SS">Bakusekamajja M&amp;M Mixed Farm, Kamuli District</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="supabase-config.js"></script>
+    <script src="public-media.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

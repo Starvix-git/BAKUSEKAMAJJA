@@ -168,9 +168,7 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
                 observer.unobserve(entry.target);
-                window.setTimeout(() => {
-                    entry.target.classList.add('is-visible');
-                }, 1000);
+                entry.target.classList.add('is-visible');
             }
         });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
@@ -179,6 +177,119 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
         target.classList.add('scroll-reveal');
         revealObserver.observe(target);
     });
+}
+
+const slideshow = document.querySelector('.hero-slideshow');
+
+if (slideshow) {
+    let slides = Array.from(slideshow.querySelectorAll('.hero-slide'));
+    let slideDots = Array.from(document.querySelectorAll('.slide-dot'));
+    const slideDotsContainer = document.querySelector('.slide-dots');
+    const previousSlideButton = document.querySelector('[data-slide-prev]');
+    const nextSlideButton = document.querySelector('[data-slide-next]');
+    const slideshowToggle = document.querySelector('[data-slide-toggle]');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeSlide = 0;
+    let isPaused = prefersReducedMotion;
+    let slideshowTimer;
+
+    function updateSlideshowToggle() {
+        slideshowToggle.textContent = isPaused ? 'Play' : 'Pause';
+        slideshowToggle.setAttribute('aria-label', isPaused ? 'Play slideshow' : 'Pause slideshow');
+    }
+
+    function showSlide(index) {
+        if (slides.length === 0) {
+            return;
+        }
+
+        activeSlide = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, slideIndex) => {
+            slide.classList.toggle('is-active', slideIndex === activeSlide);
+        });
+
+        slideDots.forEach((dot, slideIndex) => {
+            const isCurrent = slideIndex === activeSlide;
+            dot.classList.toggle('active', isCurrent);
+            dot.setAttribute('aria-current', String(isCurrent));
+        });
+    }
+
+    function startSlideshow() {
+        window.clearInterval(slideshowTimer);
+
+        if (!isPaused && !document.hidden && slides.length > 1) {
+            slideshowTimer = window.setInterval(() => {
+                showSlide(activeSlide + 1);
+            }, 6000);
+        }
+    }
+
+    function showSlideAndRestart(index) {
+        showSlide(index);
+        startSlideshow();
+    }
+
+    function setHomeSlideshowPhotos(photos) {
+        slideshow.replaceChildren();
+        slideDotsContainer.replaceChildren();
+
+        photos.forEach((photo, index) => {
+            const image = document.createElement('img');
+            image.className = `hero-slide${index === 0 ? ' is-active' : ''}`;
+            image.src = photo.url;
+            image.alt = '';
+            image.setAttribute('aria-hidden', 'true');
+            slideshow.appendChild(image);
+
+            const dot = document.createElement('button');
+            dot.className = `slide-dot${index === 0 ? ' active' : ''}`;
+            dot.type = 'button';
+            dot.dataset.slideTo = String(index);
+            dot.setAttribute('aria-label', `Show photo ${index + 1}`);
+            dot.setAttribute('aria-current', String(index === 0));
+            slideDotsContainer.appendChild(dot);
+        });
+
+        slides = Array.from(slideshow.querySelectorAll('.hero-slide'));
+        slideDots = Array.from(slideDotsContainer.querySelectorAll('.slide-dot'));
+        activeSlide = 0;
+        showSlide(activeSlide);
+        startSlideshow();
+    }
+
+    window.setHomeSlideshowPhotos = setHomeSlideshowPhotos;
+
+    if (Array.isArray(window.pendingHomeSlideshowPhotos)) {
+        setHomeSlideshowPhotos(window.pendingHomeSlideshowPhotos);
+    }
+
+    previousSlideButton.addEventListener('click', () => {
+        showSlideAndRestart(activeSlide - 1);
+    });
+
+    nextSlideButton.addEventListener('click', () => {
+        showSlideAndRestart(activeSlide + 1);
+    });
+
+    slideDotsContainer.addEventListener('click', (event) => {
+        const dot = event.target.closest('.slide-dot');
+
+        if (dot && slideDotsContainer.contains(dot)) {
+            showSlideAndRestart(Number(dot.dataset.slideTo));
+        }
+    });
+
+    slideshowToggle.addEventListener('click', () => {
+        isPaused = !isPaused;
+        updateSlideshowToggle();
+        startSlideshow();
+    });
+
+    document.addEventListener('visibilitychange', startSlideshow);
+    updateSlideshowToggle();
+    startSlideshow();
 }
 
 // Run once on page load

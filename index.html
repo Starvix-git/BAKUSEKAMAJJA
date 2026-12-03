@@ -14,7 +14,7 @@
          <div class="topbar">
             <a class="brand" href="#top" id="top">
 
-                <img src="LOG2.jpg" alt="Bakusekamajja M&amp;M Mixed Farm">
+                <img src="images/LOG2.jpg" alt="Bakusekamajja M&amp;M Mixed Farm">
             </a>
          <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
             <span class="menu-icon" aria-hidden="true">☰</span>
@@ -25,6 +25,7 @@
          <a href="#home">Home</a>
          <a href="#about">About</a>
          <a href="#chicks">Chicks</a>
+         <a href="#fryers">Fryer chickens</a>
          <a href="gallery.html">Gallery</a>
          <a href="#order">Order estimate</a>
          <a href="#contact">Contact</a>
@@ -37,6 +38,11 @@
 
       <main>
         <section id="home" class="home-section">
+          <div class="hero-slideshow" aria-label="Farm photo slideshow">
+            <img class="hero-slide is-active" src="images/1792238521674.jpg" alt="" aria-hidden="true">
+            <img class="hero-slide" src="images/1792238438945.jpg" alt="" aria-hidden="true">
+            <img class="hero-slide" src="images/motion_photo_1057513698778030018.jpg" alt="" aria-hidden="true">
+          </div>
           <div class="warp">
          <div class="hero">
             <div>
@@ -69,6 +75,16 @@
 
          </div>
         </div>
+        <div class="slide-controls" role="group" aria-label="Photo slideshow controls">
+          <button class="slide-control" type="button" data-slide-prev aria-label="Previous photo">&lsaquo;</button>
+          <div class="slide-dots">
+            <button class="slide-dot active" type="button" data-slide-to="0" aria-label="Show photo 1" aria-current="true"></button>
+            <button class="slide-dot" type="button" data-slide-to="1" aria-label="Show photo 2" aria-current="false"></button>
+            <button class="slide-dot" type="button" data-slide-to="2" aria-label="Show photo 3" aria-current="false"></button>
+          </div>
+          <button class="slide-control" type="button" data-slide-next aria-label="Next photo">&rsaquo;</button>
+          <button class="slide-toggle" type="button" data-slide-toggle aria-label="Pause slideshow">Pause</button>
+        </div>
       </section>
 
     <!--Section Chicks-->
@@ -84,7 +100,7 @@
             <div class="breed-grid">
                 <!---Kuroiler Chicks-->
                 <article class="breed-card">
-                    <img src="Quality Breed Chicks.jpg" alt="A group of day-old Kuroiler chicks">
+                    <img src="images/Quality Breed Chicks.jpg" alt="A group of day-old Kuroiler chicks">
                     <h3>Kuroiler chicks</h3>
                     <div class="price">
                         <p>Day old chick price</p>
@@ -104,7 +120,7 @@
                   <!--Broiler Chicks-->
 
                 <article class="breed-card">
-                    <img src="Day Old Chick Identification.jpg" alt="Day-old broiler chicks">
+                    <img src="images/Day Old Chick Identification.jpg" alt="Day-old broiler chicks">
                     <h3>Broiler chicks</h3>
                     <div class="price">
                         <p>Day old chick price</p>
@@ -124,7 +140,7 @@
                 <!---Saso-->
 
                 <article class="breed-card">
-                    <img src="poussin.jpg" alt="Sasso chicks">
+                    <img src="images/poussin.jpg" alt="Sasso chicks">
                     <h3>Saso chicks</h3>
                     <div class="price">
                         <p>Day old chick price</p>
@@ -144,9 +160,17 @@
         </div>
     </section>
 
-
-
-
+    <section id="fryers" class="fryer-section">
+      <div class="warp">
+        <div class="section-intro">
+          <p class="eye">Meat birds</p>
+          <h2>Fryer chickens for your table</h2>
+          <p>Check our available grown birds and contact us to confirm current stock.</p>
+        </div>
+        <p class="content-status" id="fryer-listings-status" data-content-status aria-live="polite">Contact us to ask about available fryer chickens.</p>
+        <div class="fryer-grid" id="fryer-listings"></div>
+      </div>
+    </section>
 
  <!---About the chicks-->
    <section class="trust">
@@ -368,14 +392,25 @@
 
   <footer class="foot">
        <div class="Footer">
-        <p class="FT">Quality chicks today <span>&rarr;</span>Profitable farms tomorrow</p>
-        <p class="SS">Bakusekamajja M&amp;M Mixed Farm, Kamuli District</p>
-
+        <div class="footer-marquee">
+          <div class="footer-marquee-track">
+            <div class="footer-marquee-group">
+              <p class="FT">Quality chicks today <span>&rarr;</span> Profitable farms tomorrow</p>
+              <p class="SS">Bakusekamajja M&amp;M Mixed Farm, Kamuli District</p>
+            </div>
+            <div class="footer-marquee-group" aria-hidden="true">
+              <p class="FT">Quality chicks today <span>&rarr;</span> Profitable farms tomorrow</p>
+              <p class="SS">Bakusekamajja M&amp;M Mixed Farm, Kamuli District</p>
+            </div>
+          </div>
+        </div>
        </div>
    </footer>
 
     
     <script src="script.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="public-media.js"></script>
     <script src="nav.js"></script>
 </body>
 </html>
