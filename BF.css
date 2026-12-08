@@ -252,7 +252,9 @@ footer {
 .brand img {
     width: 64px;
     height: 64px;
+    object-fit: contain;
     border-radius: 50%;
+    background: var(--white);
 }
 
 nav {
